@@ -1,0 +1,6 @@
+{
+  "name": "AXDOMAINS",
+  "description": "Real domain registration, 1,000-credit subdomain provisioning, Cloudflare DNS management, SSL verification, and live hosting infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

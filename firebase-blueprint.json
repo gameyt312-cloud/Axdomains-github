@@ -1,0 +1,606 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated AXDOMAINS user profile, ad-watch count, and credit wallet summary",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "credits": {
+          "type": "integer"
+        },
+        "adsWatched": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "credits", "adsWatched", "createdAt", "updatedAt"]
+    },
+    "DomainRegistration": {
+      "title": "DomainRegistration",
+      "description": "Real domain or subdomain registration record with verification status",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fqdn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 253,
+          "pattern": "^[a-z0-9]([a-z0-9\\-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9\\-]{0,61}[a-z0-9])?)+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["subdomain", "premium"]
+        },
+        "parentZone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Registration",
+            "Registration Processing",
+            "DNS Configuration",
+            "Active",
+            "Suspended",
+            "Expired",
+            "Failed"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "registrarTxId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "cloudflareZoneId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "nameservers": {
+          "type": "array"
+        },
+        "sslStatus": {
+          "type": "string",
+          "enum": ["Pending", "Active", "Error", "Unverified"]
+        },
+        "hostingMode": {
+          "type": "string",
+          "enum": ["custom_dns", "axdomains_hosted", "external_preset"]
+        },
+        "hostingTarget": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "verificationStep": {
+          "type": "integer"
+        },
+        "verificationSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "failureReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "creditsSpent": {
+          "type": "integer"
+        },
+        "priceUsd": {
+          "type": "number"
+        },
+        "expiresAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fqdn",
+        "kind",
+        "parentZone",
+        "status",
+        "provider",
+        "registrarTxId",
+        "cloudflareZoneId",
+        "nameservers",
+        "sslStatus",
+        "hostingMode",
+        "hostingTarget",
+        "verificationStep",
+        "verificationSummary",
+        "failureReason",
+        "creditsSpent",
+        "priceUsd",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DnsRecord": {
+      "title": "DnsRecord",
+      "description": "Authoritative DNS record configured for a registered domain",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["A", "AAAA", "CNAME", "MX", "TXT"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "ttl": {
+          "type": "integer"
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "proxied": {
+          "type": "boolean"
+        },
+        "cloudflareRecordId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "propagated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "domainId",
+        "ownerId",
+        "type",
+        "name",
+        "content",
+        "ttl",
+        "priority",
+        "proxied",
+        "cloudflareRecordId",
+        "propagated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Immutable ledger entry for ad-earned or redeemed subdomain credits",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ad_watch", "redemption", "purchase"]
+        },
+        "referenceDomain": {
+          "type": "string",
+          "maxLength": 253
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "amount", "reason", "category", "referenceDomain", "createdAt"]
+    },
+    "DomainOrder": {
+      "title": "DomainOrder",
+      "description": "Premium domain checkout order record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fqdn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 253
+        },
+        "years": {
+          "type": "integer"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "totalUsd": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending_payment", "paid", "failed", "unconfigured", "refunded", "refund_failed"]
+        },
+        "provisioningStatus": {
+          "type": "string",
+          "enum": ["Pending Registration", "Registration Processing", "DNS Configuration", "Active", "Failed"]
+        },
+        "stripeSessionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "failureReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["register", "renew"]
+        },
+        "domainId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "refundId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "retryCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fqdn",
+        "years",
+        "provider",
+        "totalUsd",
+        "paymentStatus",
+        "provisioningStatus",
+        "stripeSessionId",
+        "failureReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HostedSite": {
+      "title": "HostedSite",
+      "description": "Cloud-hosted AI-generated website attached to a domain or staging slot",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fqdn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 253
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "stylePreset": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "htmlContent": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "customOriginUrl": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fqdn",
+        "title",
+        "prompt",
+        "stylePreset",
+        "htmlContent",
+        "customOriginUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CartItemDoc": {
+      "title": "CartItemDoc",
+      "description": "Cloud-synced shopping cart domain item",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fqdn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 253
+        },
+        "tld": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["premium", "subdomain"]
+        },
+        "years": {
+          "type": "integer"
+        },
+        "registerUsd": {
+          "type": "number"
+        },
+        "renewUsd": {
+          "type": "number"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["hostinger", "porkbun"]
+        },
+        "whoisPrivacy": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fqdn",
+        "tld",
+        "kind",
+        "years",
+        "registerUsd",
+        "renewUsd",
+        "provider",
+        "whoisPrivacy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ZoneSettings": {
+      "title": "ZoneSettings",
+      "description": "Cloudflare-style SSL, HTTPS, and security edge settings for a domain",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sslMode": {
+          "type": "string",
+          "enum": ["off", "flexible", "full", "strict"]
+        },
+        "alwaysUseHttps": {
+          "type": "boolean"
+        },
+        "autoHttpsRewrites": {
+          "type": "boolean"
+        },
+        "securityLevel": {
+          "type": "string",
+          "enum": ["essentially_off", "low", "medium", "high", "under_attack"]
+        },
+        "browserIntegrityCheck": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "domainId",
+        "ownerId",
+        "sslMode",
+        "alwaysUseHttps",
+        "autoHttpsRewrites",
+        "securityLevel",
+        "browserIntegrityCheck",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile, ads watched count, and credit balance"
+    },
+    "/domains/{domainId}": {
+      "schema": { "$ref": "#/entities/DomainRegistration" },
+      "description": "Domain and subdomain registrations owned by users"
+    },
+    "/domains/{domainId}/dns_records/{recordId}": {
+      "schema": { "$ref": "#/entities/DnsRecord" },
+      "description": "DNS records attached to a domain registration"
+    },
+    "/credit_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/CreditTransaction" },
+      "description": "Ad-watch credit and redemption ledger owned by users"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/DomainOrder" },
+      "description": "Premium domain checkout orders owned by users"
+    },
+    "/hosted_sites/{siteId}": {
+      "schema": { "$ref": "#/entities/HostedSite" },
+      "description": "Cloud-hosted AI-generated websites owned by users"
+    },
+    "/cart_items/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItemDoc" },
+      "description": "Cloud-synced shopping cart items owned by users"
+    },
+    "/zone_settings/{domainId}": {
+      "schema": { "$ref": "#/entities/ZoneSettings" },
+      "description": "Cloudflare-style SSL and edge security settings for owned domains"
+    }
+  }
+}
